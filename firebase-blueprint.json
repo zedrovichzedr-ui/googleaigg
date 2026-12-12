@@ -1,0 +1,145 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and PhonePilot automation preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional avatar URL."
+        },
+        "voiceReadback": {
+          "type": "boolean",
+          "description": "Whether Gemini responses are spoken aloud via TTS."
+        },
+        "autoExecuteIntents": {
+          "type": "boolean",
+          "description": "Whether PhonePilot executes safe device actions automatically."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": ["userId", "displayName", "voiceReadback", "autoExecuteIntents", "createdAt", "updatedAt"]
+    },
+    "AutomationRoutine": {
+      "title": "AutomationRoutine",
+      "description": "User-saved multi-step device automation macro.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "title": {
+          "type": "string",
+          "description": "Short name of the routine."
+        },
+        "description": {
+          "type": "string",
+          "description": "Description of what the routine automates."
+        },
+        "iconName": {
+          "type": "string",
+          "description": "Icon identifier for the routine card."
+        },
+        "steps": {
+          "type": "array",
+          "description": "Ordered list of command steps executed by Gemini."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether the routine is pinned to the quick deck."
+        },
+        "runCount": {
+          "type": "integer",
+          "description": "Number of times this routine has been executed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when routine was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when routine was updated."
+        }
+      },
+      "required": ["userId", "title", "description", "iconName", "steps", "pinned", "runCount", "createdAt", "updatedAt"]
+    },
+    "CommandLog": {
+      "title": "CommandLog",
+      "description": "History entry for an AI command and executed device actions.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "prompt": {
+          "type": "string",
+          "description": "User command prompt."
+        },
+        "aiResponse": {
+          "type": "string",
+          "description": "Assistant summary of what was executed."
+        },
+        "actionsExecuted": {
+          "type": "array",
+          "description": "List of tool action labels triggered."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "partial", "needs_confirmation", "error"],
+          "description": "Execution outcome status."
+        },
+        "hasImage": {
+          "type": "boolean",
+          "description": "Whether a screenshot or image was attached."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when command was logged."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when command log was updated."
+        }
+      },
+      "required": ["userId", "prompt", "aiResponse", "actionsExecuted", "status", "hasImage", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Per-user profile and PhonePilot settings."
+    },
+    "/users/{userId}/routines/{routineId}": {
+      "schema": { "$ref": "#/entities/AutomationRoutine" },
+      "description": "Per-user multi-step AI automation routines."
+    },
+    "/users/{userId}/commands/{commandId}": {
+      "schema": { "$ref": "#/entities/CommandLog" },
+      "description": "Per-user command and device action execution history."
+    }
+  }
+}

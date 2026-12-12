@@ -1,0 +1,6 @@
+{
+  "name": "PhonePilot",
+  "description": "AI-powered Android command hub and automation assistant using Gemini tool calling, voice control, screenshot analysis, and Google-synced routines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
